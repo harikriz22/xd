@@ -32,7 +32,6 @@ def addtasks():
 def viewtask():
     conn = sqlite3.connect("demo.db")
     cursor = conn.cursor()
-
     cursor.execute('''
         SELECT * FROM Tasks
     ''')
@@ -42,6 +41,26 @@ def viewtask():
     for i in tasks:
         print(f"task {i[0]} - {i[1]}")
 
+
+def search_task():
+    conn = sqlite3.connect("demo.db")
+    cursor = conn.cursor()
+    task_id= int(input("enter task id : - "))
+    cursor.execute('''
+        SELECT * FROM Tasks WHERE id = ?   
+    ''',(task_id,))
+    task = cursor.fetchone()
+    if task:
+        print("task found 😍")
+        print(f"task {task[0]} - {task[1]}")
+        
+    else:
+        print("no such task 😒")
+
+
+
+
+
 def main():
     while True:
         print("welcome to task management ")
@@ -50,6 +69,8 @@ def main():
             addtasks()
         if ch == 2:
             viewtask()
+        if ch == 3:
+            search_task()
         else:
             print("invalid input")
 
